@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PawCare AI - Emergency First Aid for Stray Animals</title>
+    <meta name="description" content="AI-powered first-aid assistant for stray animals. Upload photos of injured street dogs and cats to receive instant medical guidance, treatment recommendations, and emergency veterinary contacts.">
+    <meta property="og:title" content="PawCare AI - Emergency First Aid for Stray Animals">
+    <meta property="og:description" content="AI-powered first-aid assistant for stray animals. Upload photos of injured street dogs and cats to receive instant medical guidance, treatment recommendations, and emergency veterinary contacts.">
+    <meta property="og:type" content="website">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <div id="root"></div>
+
+    <!-- Example: Call API directly -->
+    <script>
+      const API_URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=" + API_KEY;
+      const API_KEY = "AIzaSyAPPFtuDAEuzUkX0oVq6VOBFMEA4btyjhM"; // only if public / test, NOT for secrets
+
+      async function callAPI() {
+        try {
+          const response = await fetch(API_URL, {
+            method: "GET",
+            headers: {
+              "Content-Type": "application/json",
+              "Authorization": `Bearer ${API_KEY}` // only if needed
+            }
+          });
+          const data = await response.json();
+          console.log("API response:", data);
+        } catch (error) {
+          console.error("API error:", error);
+        }
+      }
+
+      callAPI();
+    </script>
+
+    <script type="module" src="/src/main.tsx"></script>
+    <script type="text/javascript" src="https://replit.com/public/js/replit-dev-banner.js"></script>
+  </body>
+</html>
